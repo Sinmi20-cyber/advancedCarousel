@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="id.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+            <button onclick="previousID()"><</button>
+            <div id="IdContainer">
+                <img src="C:\Users\FUNMI\Desktop\Javascript\assignments\advancedCarouselAssignment\AdvancedCarouselAssignment\download.jpg"
+                    alt="companyLogo" style="width: 75px; height: 70px;">
+                <h3>SQI COLLEGE OF ICT IBADAN</h3>
+                <div id="studentStatus">STUDENT</div>
+                <img id="userImage" src="" alt="titans-image"
+                    style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid rgb(8, 8, 66); margin-top: 10px; padding: 5px;">
+                <p id="userName"></p>
+                <p id="userCourse"></p>
+                <div id="userInfo">
+                    <span>Student ID</span>
+                    <span> |</span>
+                    <span id="userId"></span>
+                </div>
+                <div id="companyDomain">
+                    <p>edu.sqi.ng</p>
+                </div>
+            </div>
+            <button onclick="nextID()">></button>
+</body>
+
+</html>
+<script>
+    let userName = document.getElementById('userName')
+    let userCourse = document.getElementById('userCourse')
+    let userId = document.getElementById('userId')
+    let userImage = document.getElementById('userImage')
+
+    let companyStudentsInfo = [
+        {
+            'passport':'robin.jpg',
+            'name': 'Robin',
+            'course': 'Product Management',
+            'id': 240059
+        },
+        {
+            'passport':'starfire.jpg',
+            'name': 'Starfire',
+            'course': 'Front-end Development',
+            'id': 241162
+        },
+        {
+            'passport':'beast_boy_update-removebg-preview.png',
+            'name': 'Beast Boy',
+            'course': 'Game Developmemt',
+            'id': 240123
+        },
+        {
+            'passport':'raven-removebg-preview.png',
+            'name': 'Raven',
+            'course': 'Data Analytics',
+            'id': 250089
+        },
+        {
+            'passport':'cyborg.jpg',
+            'name': 'Cyborg',
+            'course': 'Machine Learning and Robotics',
+            'id': 216029
+        }
+    ]
+
+
+
+    let index = 0
+    userName.innerHTML = companyStudentsInfo[index].name
+    userCourse.innerHTML = companyStudentsInfo[index].course
+    userId.innerHTML = companyStudentsInfo[index].id
+    userImage.src = companyStudentsInfo[index].passport
+
+
+    function nextID() {
+        //clearInterval(intervalForPrevious)
+        let intervalForNext = setInterval(() => {
+            if (index < companyStudentsInfo.length - 1) {
+                index += 1
+            } else {
+                index = 0
+            }
+            changeContent(index)
+        }, 1000);
+    }
+
+    function previousID() {
+        //clearInterval(intervalForNext)
+        let intervalForPrevious = setInterval(() => {
+            if (index === 0) {
+                index = companyStudentsInfo.length - 1
+            } else {
+                index -= 1
+            }
+            changeContent(index)
+        }, 1000);
+    }
+
+    function changeContent(index) {
+        userName.innerHTML = companyStudentsInfo[index].name
+        userCourse.innerHTML = companyStudentsInfo[index].course
+        userId.innerHTML = companyStudentsInfo[index].id
+        userImage.src = companyStudentsInfo[index].passport
+    }
+</script>
